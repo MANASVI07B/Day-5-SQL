@@ -1,0 +1,101 @@
+All Queries Used for database and table creation, inserting records,and displaying records, INNER JOIN, LEFT JOIN, RIGHT JOIN, adding a marks column, and calculating average marks using AVG()
+
+
+-- create department table 
+USE sqlproject;
+
+CREATE TABLE department(
+    department_no INT PRIMARY KEY,
+    department_name VARCHAR(20)
+);
+
+SELECT * FROM department;
+
+
+-- insert department records
+INSERT INTO department(department_no,department_name)
+VALUES(001,"AI&DS"),
+      (002,"IT"),
+      (003,"COMPUTER"),
+      (004,"ENTC");
+
+SELECT * FROM department
+
+
+-- create employee table
+CREATE TABLE employee(
+    employee_no INT PRIMARY KEY,
+    employee_name VARCHAR(25),
+    department_no INT,
+    FOREIGN KEY (department_no)
+    REFERENCES department(department_no)
+);
+
+SELECT * FROM employee;
+
+
+-- insert data
+INSERT INTO employee(employee_no,employee_name,department_no)
+VALUES(1,"RUSHI",001),
+      (2,"NEHA",003),
+      (3,"SEJAL",004),
+      (4,"ATHARVA",002);
+
+SELECT * FROM employee;
+
+
+-- inner join
+SELECT employee.employee_name,
+       department.department_name
+FROM employee
+INNER JOIN department
+ON employee.department_no = department.department_no;
+
+
+-- Right join
+SELECT employee.employee_name,
+       department.department_name
+FROM employee
+RIGHT JOIN department
+ON employee.department_no = department.department_no;
+
+
+-- Left join
+SELECT employee.employee_name,
+       department.department_name
+FROM employee
+LEFT JOIN department
+ON employee.department_no = department.department_no;
+
+
+-- created marks column
+ALTER TABLE employee
+ADD marks INT;
+SELECT*FROM employee;
+
+
+-- inserting marks 
+UPDATE employee
+SET marks = CASE
+    WHEN employee_no = 1 THEN 85
+    WHEN employee_no = 2 THEN 90
+    WHEN employee_no = 3 THEN 78
+    WHEN employee_no = 4 THEN 95
+END;
+
+SELECT * FROM employee;
+
+
+-- calculate average marks
+SELECT AVG(marks) AS average_marks
+FROM employee;
+
+
+-- calculating average marks
+SELECT
+    department.department_name,
+    AVG(employee.marks) AS average_marks
+FROM employee
+INNER JOIN department
+ON employee.department_no = department.department_no
+GROUP BY department.department_name;
